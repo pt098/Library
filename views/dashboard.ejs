@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <script>
+      if (!localStorage.getItem('token')) {
+        window.location.href = '/login';
+      }
+    </script>
+    <div class="container">
+        <header class="header">
+            <h1>📚 Library Management System</h1>
+            <p>Manage books, members, and loans efficiently</p>
+            <div>
+                <button id="logoutBtn" class="nav-btn" style="margin-top:10px;">Logout</button>
+            </div>
+        </header>
+
+        <nav class="nav">
+            <button class="nav-btn active" data-section="books">📖 Books</button>
+            <button class="nav-btn" data-section="members">👥 Members</button>
+            <button class="nav-btn" data-section="loans">📋 Loans</button>
+            <button class="nav-btn" data-section="borrow">🔄 Borrow Book</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Books Section -->
+            <section id="booksSection" class="section active">
+                <h2>📖 Books Collection</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Add New Book</h3>
+                        <form id="addBookForm">
+                            <div class="form-group">
+                                <label for="title">Title *</label>
+                                <input type="text" id="title" name="title" required placeholder="Enter book title">
+                            </div>
+                            <div class="form-group">
+                                <label for="author">Author *</label>
+                                <input type="text" id="author" name="author" required placeholder="Enter author name">
+                            </div>
+                            <div class="form-group">
+                                <label for="isbn">ISBN</label>
+                                <input type="text" id="isbn" name="isbn" placeholder="Enter ISBN (optional)">
+                            </div>
+                            <div class="form-group">
+                                <label for="genre">Genre</label>
+                                <input type="text" id="genre" name="genre" placeholder="e.g., Fiction, Science, History">
+                            </div>
+                            <div class="form-group">
+                                <label for="imageUrl">Image URL</label>
+                                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://example.com/book-cover.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label for="price">Price ($)</label>
+                                <input type="number" id="price" name="price" min="0" step="0.01" value="0" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" placeholder="Brief description of the book..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="copies">Number of Copies *</label>
+                                <input type="number" id="copies" name="copies" min="1" value="1" required>
+                            </div>
+                            <button type="submit" class="btn">Add Book</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 32px; margin-bottom: 16px; color: #374151;">All Books</h3>
+                <div id="booksGrid" class="books-grid">
+                    <!-- Books will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section id="membersSection" class="section">
+                <h2>👥 Members Management</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Add New Member</h3>
+                        <form id="addMemberForm">
+                            <div class="form-group">
+                                <label for="memberName">Name *</label>
+                                <input type="text" id="memberName" name="name" required placeholder="Enter member name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="member@example.com">
+                            </div>
+                            <button type="submit" class="btn">Add Member</button>
+                        </form>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 32px;">All Members</h3>
+                <div class="table-container">
+                    <table id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Members will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Loans Section -->
+            <section id="loansSection" class="section">
+                <h2>📋 Active & Past Loans</h2>
+                
+                <div id="loansGrid" class="loans-grid">
+                    <!-- Loans will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Borrow Book Section -->
+            <section id="borrowSection" class="section">
+                <h2>🔄 Borrow a Book</h2>
+                
+                <div class="borrow-container">
+                    <div class="borrow-form-section">
+                        <h3>Loan Details</h3>
+                        <form id="borrowForm">
+                            <div class="form-group">
+                                <label for="bookIdBorrow">Select Book *</label>
+                                <select id="bookIdBorrow" name="bookId" required>
+                                    <option value="">Select a book</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="memberIdBorrow">Select Member *</label>
+                                <select id="memberIdBorrow" name="memberId" required>
+                                    <option value="">Select a member</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="days">Loan Duration *</label>
+                                <select id="days" name="days" required>
+                                    <option value="7">7 days</option>
+                                    <option value="14" selected>14 days</option>
+                                    <option value="21">21 days</option>
+                                    <option value="30">30 days</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; margin: 0;">Process Loan</button>
+                        </form>
+                    </div>
+                    
+                    <div class="book-preview" id="bookPreview">
+                        <div style="text-align: center; padding: 40px; color: #9ca3af;">
+                            <p style="font-size: 3rem; margin-bottom: 16px;">📚</p>
+                            <p style="font-size: 1.1rem;">Select a book to see preview</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
